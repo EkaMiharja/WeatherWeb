@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="ocean-backdrop">
+        <div class="island-backdrop"></div>
+    </div>
+
+    <svg height="0" width="0">
+        <filter id="handDrawnNoise">
+            <feTurbulence
+                result="noise"
+                numOctaves="5"
+                baseFrequency="0.0065"
+                type="fractalNoise">
+            </feTurbulence>
+
+            <feDisplacementMap
+                yChannelSelector="G"
+                xChannelSelector="R"
+                scale="900"
+                in2="noise"
+                in="SourceGraphic">
+            </feDisplacementMap>
+        </filter>
+    </svg>
+
+    <div id="cityCards" class="city-cards">
+        <div id="jakartaCard"></div>
+        <div id="bogorCard"></div>
+    </div>
+
+    <div class="container">
+
+        <h1>Weather App</h1>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Masukkan nama kota">
+
+            <button id="searchBtn">
+                Cari
+            </button>
+
+            <button id="resetBtn">
+                Refresh
+            </button>
+        </div>
+
+        <div id="weatherCard" class="weather-card"></div>
+
+        <div id="map"></div>
+
+    </div>
+
+<footer>
+
+    <div class="footer-content">
+
+        <h3>Weather App</h3>
+
+        <p>
+            Powered by OpenWeatherMap & OpenStreetMap
+        </p>
+
+        <ul class="social">
+
+            <!-- GitHub -->
+            <li class="social-item">
+                <a
+                    class="social-link"
+                    href="https://github.com/USERNAME"
+                    target="_blank">
+
+                    <i class="fa-brands fa-github"></i>
+
+                </a>
+            </li>
+
+            <!-- LinkedIn -->
+            <li class="social-item">
+                <a
+                    class="social-link"
+                    href="https://linkedin.com/in/USERNAME"
+                    target="_blank">
+
+                    <i class="fa-brands fa-linkedin-in"></i>
+
+                </a>
+            </li>
+
+            <!-- Gmail -->
+            <li class="social-item">
+                <a
+                    class="social-link"
+                    href="mailto:emailanda@gmail.com">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                </a>
+            </li>
+
+            <!-- Instagram -->
+            <li class="social-item">
+                <a
+                    class="social-link"
+                    href="https://instagram.com/USERNAME"
+                    target="_blank">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</body>
+</html>
